@@ -44,7 +44,7 @@ echo
 echo "> Downloading workshop data..."
 mkdir -p data/loci
 
-BASE="https://raw.githubusercontent.com/erik-owen/2026_QMW_Genomics/main/data/loci"
+BASE="https://raw.githubusercontent.com/JaredBCollins/2027_QMW_Genomics/main/data/loci"
 FILES=(
   locus1_hg38_chr11_5215464_5237071_HBB.fa
   locus1_hg38_chr11_5215464_5237071_HBB.repeats.local.bed
