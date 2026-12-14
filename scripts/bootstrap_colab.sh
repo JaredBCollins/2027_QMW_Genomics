@@ -51,6 +51,7 @@ FILES=(
   locus1_HBB.ind1_noHbS.reads_R1.fastq.gz
   locus1_HBB.ind2_HbS_carrier.reads_R1.fastq.gz
   locus1_HBB.ind3_HbC_carrier.reads_R1.fastq.gz
+  locus1_HBB.ind4_chr11_5225698_A_G.reads_R1.fastq.gz
   locus2_hg38_chr8_96243643_96263643_MTERF3.fa
   locus2_hg38_chr8_96243643_96263643_MTERF3.repeats.local.bed
   locus2_MTERF3_repeat.ind1_repeat_mix.reads_R1.fastq.gz
