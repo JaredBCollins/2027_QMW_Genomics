@@ -64,6 +64,7 @@ NREADS_HBB_1=2471
 NREADS_HBB_2=2732
 NREADS_REPEAT=2943
 NREADS_HBB_3=2600
+NREADS_HBB_4=2650
 # ------------------------------------------------------------
 # Helper to run make_toy_data.py and protect outputs
 # ------------------------------------------------------------
@@ -111,6 +112,12 @@ run_make "$HBB_FASTA" "$HBB_PREFIX" "ind3_HbC_carrier" \
   --add-hbb-hbc \
   --alt-fraction 0.5 \
   --n_reads "$NREADS_HBB_3"
+
+run_make "$HBB_FASTA" "$HBB_PREFIX" "ind4_chr11_5225698_A_G" \
+  --seed 5 \
+  --add-hbb-thalassemia "chr11:5225698:A:G" \
+  --alt-fraction 0.5 \
+  --n_reads "$NREADS_HBB_4"
 
 echo
 echo "Done. Outputs in $OUTDIR:"

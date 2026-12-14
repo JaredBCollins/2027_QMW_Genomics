@@ -205,6 +205,7 @@ def hbb_hbs_variant_if_present(contig: str, seq: str, chrom: Optional[str], gsta
         vid="rs334",
         info="HBB_HbS_g.5227002T>A;c.20A>T"
     )
+
 def hbb_hbc_variant_if_present(
     contig: str, seq: str, chrom: Optional[str], gstart0: Optional[int]
 ) -> Variant:
@@ -239,6 +240,41 @@ def hbb_hbc_variant_if_present(
         vid="HbC",
         info="HBB_HbC_g.5227003C>T;c.19G>A;p.Glu7Lys"
     )
+
+def hbb_thalassemia_variant_if_present(
+    contig: str, seq: str, chrom: Optional[str], gstart0: Optional[int]
+) -> Variant:
+    if chrom != "chr11" or gstart0 is None:
+        raise ValueError(
+            "HBB_thalassemia requested but genomic chrom/start are unavailable "
+            "(need chr11 + genomic start)."
+        )
+    
+    pos1_genome = 5225698
+    pos1_local = pos1_genome - gstart0  # gstart0 is 0-based locus start
+         
+    if pos1_local < 1 or pos1_local > len(seq):
+        raise ValueError(
+            f"HBB thalassemia requested but site not within locus: genome pos1 {pos1_genome}, "
+            f"locus spans {chrom}:{gstart0}-{gstart0 + len(seq)} (0-based start)."
+        )
+            
+    refb = seq[pos1_local - 1]
+    if refb != "A":
+        raise ValueError(
+            f"Expected reference base A at HBB Thalassemia genomic site "
+            f"(g.5225698A>G), but saw {refb} in {contig} "
+            f"(local pos1 {pos1_local}, genome pos1 {pos1_genome})."
+        )
+        
+    return Variant(
+        pos1=pos1_local,
+        ref="A",
+        alt="G",
+        vid="HBB_thalassemia",
+        info="HBB_thelassemia_g.5225698A>G;c.344T>C;p.Leu115Pro"
+    )
+
 # ----------------------------
 # Random variant generation (deterministic RNG)
 # ----------------------------
@@ -336,6 +372,7 @@ def main() -> int:
     ap.add_argument("--genomic-start", type=int, default=None, help="0-based locus start (optional; inferred from contig name)")
     ap.add_argument("--add-hbb-hbs", action="store_true", help="Explicitly add HbS rs334 if locus supports it")
     ap.add_argument("--add-hbb-hbc",action="store_true",help="Explicitly add HbC if locus supports it")
+    ap.add_argument("--add-hbb-thalassemia",action="append",default=[],metavar="CHROM:POS:REF:ALT",help="Explicitly add beta thalassemia variant if locus supports it")
 
     # Repeats (local coords; for choosing where random SNPs go)
     ap.add_argument("--repeats-local-bed", default=None, help="Local BED in mini-contig coords (0..len)")
@@ -395,6 +432,9 @@ def main() -> int:
     
     if args.add_hbb_hbc:
         truth_vars.append(hbb_hbc_variant_if_present(contig_id, ref, gchrom, gstart0))
+
+    if args.add_hbb_hbc:
+        truth_vars.append(hbb_thalassemia_variant_if_present(contig_id, ref, gchrom, gstart0))
 
     for j, spec in enumerate(args.ins, 1):
         pos_s, seq_s = spec.split(":", 1)
