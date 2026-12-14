@@ -372,7 +372,7 @@ def main() -> int:
     ap.add_argument("--genomic-start", type=int, default=None, help="0-based locus start (optional; inferred from contig name)")
     ap.add_argument("--add-hbb-hbs", action="store_true", help="Explicitly add HbS rs334 if locus supports it")
     ap.add_argument("--add-hbb-hbc",action="store_true",help="Explicitly add HbC if locus supports it")
-    ap.add_argument("--add-hbb-thalassemia",action="append",default=[],metavar="CHROM:POS:REF:ALT",help="Explicitly add beta thalassemia variant if locus supports it")
+    ap.add_argument("--add-hbb-thalassemia",action="store_true",help="Explicitly add beta thalassemia variant if locus supports it")
 
     # Repeats (local coords; for choosing where random SNPs go)
     ap.add_argument("--repeats-local-bed", default=None, help="Local BED in mini-contig coords (0..len)")
@@ -433,7 +433,7 @@ def main() -> int:
     if args.add_hbb_hbc:
         truth_vars.append(hbb_hbc_variant_if_present(contig_id, ref, gchrom, gstart0))
 
-    if args.add_hbb_hbc:
+    if args.add_hbb_thalassemia:
         truth_vars.append(hbb_thalassemia_variant_if_present(contig_id, ref, gchrom, gstart0))
 
     for j, spec in enumerate(args.ins, 1):
