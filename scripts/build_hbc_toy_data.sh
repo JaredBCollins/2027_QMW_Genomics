@@ -115,7 +115,7 @@ run_make "$HBB_FASTA" "$HBB_PREFIX" "ind3_HbC_carrier" \
 
 run_make "$HBB_FASTA" "$HBB_PREFIX" "ind4_chr11_5225698_A_G" \
   --seed 5 \
-  --add-hbb-thalassemia "chr11:5225698:A:G" \
+  --add-hbb-thalassemia \
   --alt-fraction 0.5 \
   --n_reads "$NREADS_HBB_4"
 
